@@ -13,8 +13,6 @@ public class ClawSubsystem extends SubsystemBase{
     public static final DoubleSolenoid.Value FINGER_UP = DoubleSolenoid.Value.kForward;
     public static final DoubleSolenoid.Value FINGER_DOWN = DoubleSolenoid.Value.kReverse;
 
-    public static ClawSubsystem instance;
-
     public ClawSubsystem(){
         claw = new DoubleSolenoid(PneumaticsModuleType.REVPH, RobotMap.CLAW_EXTEND, RobotMap.CLAW_RETRACT);
         finger = new DoubleSolenoid(PneumaticsModuleType.REVPH, RobotMap.FINGER_EXTEND,RobotMap.FINGER_RETRACT);
@@ -22,13 +20,6 @@ public class ClawSubsystem extends SubsystemBase{
         closeFinger();
 
         raiseClaw();
-    }
-
-    public static ClawSubsystem getInstance() {
-        if (instance == null){
-            instance = new ClawSubsystem();
-        }
-        return instance;
     }
 
     public void raiseClaw(){

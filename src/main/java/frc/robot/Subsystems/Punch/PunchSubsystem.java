@@ -5,15 +5,12 @@ import com.ctre.phoenix.motorcontrol.can.VictorSPX;
 
 import edu.wpi.first.wpilibj.DoubleSolenoid;
 import edu.wpi.first.wpilibj.PneumaticsModuleType;
-import edu.wpi.first.wpilibj.motorcontrol.VictorSP;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.constants.RobotMap;
 
-public class PunchSubsystem {
-    //private VictorSP topWinchMotor, bottomWinchMotor;
+public class PunchSubsystem extends SubsystemBase {
     private DoubleSolenoid punch;
     private VictorSPX topWinchMotor, bottomWinchMotor;
-    
-    public static PunchSubsystem instance;
 
     // TODO: Add trunkLatch and winch Limit switches???
 
@@ -24,13 +21,6 @@ public class PunchSubsystem {
         punch = new DoubleSolenoid(PneumaticsModuleType.REVPH, RobotMap.SHOOTER_LATCH_EXTEND, RobotMap.SHOOTER_LATCH_RETRACT);
 
         retractPunchPiston();
-    }
-
-    public static PunchSubsystem getInstance() {
-        if (instance == null){
-            instance = new PunchSubsystem();
-        }
-        return instance;
     }
 
     public void shootPunchPiston(){

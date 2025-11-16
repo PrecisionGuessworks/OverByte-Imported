@@ -9,14 +9,13 @@ import frc.robot.constants.Constants.joysticks;
 
 public class OpenLoopState extends Command {
 
-    DrivetrainSubsystem drive = DrivetrainSubsystem.getInstance();
-    double throttle, rotation;
-    boolean halfSpeedRequested = false;
-    boolean yeetRequested = false;
-  
-    public OpenLoopState() {
-      // this.throttle = throttle;
-      // this.rotation = rotation;
+    private final DrivetrainSubsystem drive;
+    private double throttle, rotation;
+    private boolean halfSpeedRequested = false;
+    private boolean yeetRequested = false;
+
+    public OpenLoopState(DrivetrainSubsystem drivetrain) {
+      this.drive = drivetrain;
       addRequirements(drive);
     }
   

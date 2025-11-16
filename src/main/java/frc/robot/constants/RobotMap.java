@@ -12,9 +12,10 @@ public class RobotMap {
 
     public static final int INTAKE_ID = 20;
 
-    // Pneumatics (Channel Numbers)
-    public static final int SHOOTER_LATCH_EXTEND = 1,
-        SHOOTER_LATCH_RETRACT = 2,
+    // Pneumatics (Channel Numbers) - Rev Pneumatic Hub
+    // NOTE: All channels must be unique (0-15 available)
+    public static final int SHOOTER_LATCH_EXTEND = 3,    // Changed from 1 to avoid conflict
+        SHOOTER_LATCH_RETRACT = 4,   // Changed from 2 to avoid conflict
         CLAW_EXTEND = 14,
         CLAW_RETRACT = 1,
         FINGER_EXTEND = 2,
