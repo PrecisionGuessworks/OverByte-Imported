@@ -15,14 +15,14 @@ public class DrivetrainSubsystem extends SubsystemBase{
 
     private static DrivetrainSubsystem instance;
 
-    private DrivetrainSubsystem(){
+    public DrivetrainSubsystem(){
         frontLeftMotor = new VictorSP(RobotMap.DRIVETRAIN_LEFT_FRONT_ID);
         backLeftMotor = new VictorSP(RobotMap.DRIVETRAIN_LEFT_BACK_ID);
         frontRightMotor = new VictorSP(RobotMap.DRIVETRAIN_RIGHT_FRONT_ID);
         backRightMotor = new VictorSP(RobotMap.DRIVETRAIN_RIGHT_BACK_ID);
 
         throttleFilter = new SlewRateLimiter(Constants.DriveConstants.POSITIVE_SLEW_RATE_LIMIT, Constants.DriveConstants.NEGATIVE_SLEW_RATE_LIMIT, 0);
-        rotationFilter = new SlewRateLimiter(0.95);
+        rotationFilter = new SlewRateLimiter(0.99);
     }
     public static synchronized DrivetrainSubsystem getInstance(){
         if (instance == null){
@@ -33,9 +33,9 @@ public class DrivetrainSubsystem extends SubsystemBase{
     
       public void setPower(double leftPower, double rightPower){
         frontLeftMotor.set(leftPower);
-        frontRightMotor.set(rightPower);
+        frontRightMotor.set(-rightPower);
         backLeftMotor.set(leftPower);
-        backRightMotor.set(rightPower);
+        backRightMotor.set(-rightPower);
       }
     
       public void curvatureDrive(double throttle, double rotation, boolean yeetRequested){

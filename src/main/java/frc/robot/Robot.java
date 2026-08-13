@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.Subsystems.Claw.ClawSubsystem;
+import frc.robot.Subsystems.Drivetrain.DrivetrainSubsystem;
 import frc.robot.Subsystems.Intake.IntakeSubsystem;
 
 public class Robot extends TimedRobot {
@@ -19,6 +20,7 @@ public class Robot extends TimedRobot {
   private XboxController xbox;
   private ClawSubsystem claw;
   private IntakeSubsystem intake;
+  private DrivetrainSubsystem drivetrain;
 
   @Override
   public void robotInit() {
@@ -26,6 +28,7 @@ public class Robot extends TimedRobot {
     xbox = new XboxController(0);
     claw = new ClawSubsystem();
     intake = new IntakeSubsystem();
+    drivetrain = new DrivetrainSubsystem();
   }
 
   @Override
@@ -84,7 +87,9 @@ public class Robot extends TimedRobot {
     if(xbox.getRightBumperPressed()) {
       intake.retractIntake();
     }
-    intake.setPower(xbox.getRightTriggerAxis() - xbox.getLeftTriggerAxis());
+    intake.setPower(xbox.getLeftTriggerAxis() - xbox.getRightTriggerAxis());
+
+    drivetrain.curvatureDrive(xbox.getLeftY(), xbox.getRightX(), isAutonomous());
   }
 
   @Override
